@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Bot Brain</title>
+<meta name="description" content="A live 3D map of all my AI bots and what each one is doing.">
+<meta name="theme-color" content="#04050a">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brain">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="title">
+      <div class="row"><span class="h1">Brain</span><span id="dot" class="dot"></span><span id="livetxt" class="live">Live</span></div>
+      <div id="upd" class="sub">loading…</div>
+    </div>
+    <button class="btn" data-act="legend" id="b-legend">Bots</button>
+    <button class="btn wide-only" data-act="grow">Watch it grow</button>
+    <button class="btn wide-only" data-act="levels">Levels</button>
+    <button class="btn wide-only" data-act="settings">Settings</button>
+    <button class="btn compact-only" data-act="menu" id="b-menu">Menu</button>
+    <button class="btn strong" data-act="fs" id="b-fs">Full screen</button>
+  </header>
+  <main id="stage">
+    <canvas id="gl"></canvas>
+    <svg id="lines"></svg>
+    <div id="labels"></div>
+    <div id="bubbles"></div>
+    <div id="ring"></div>
+    <div id="tip"></div>
+    <aside id="legend"></aside>
+    <aside id="panel"></aside>
+    <button class="btn" id="showbars" data-act="bars">Show bars</button>
+  </main>
+  <footer id="bottom">
+    <div class="tabs" id="tabs">
+      <button class="btn tab on" data-shape="brain">Brain</button>
+      <button class="btn tab" data-shape="planet">Planet</button>
+      <button class="btn tab" data-shape="galaxy">Galaxy</button>
+      <button class="btn tab" data-shape="blackhole"><span class="full">Black hole</span><span class="short">Hole</span></button>
+    </div>
+    <button class="btn sq" data-act="zoomout" aria-label="Zoom out">−</button>
+    <button class="btn sq" data-act="zoomin" aria-label="Zoom in">+</button>
+  </footer>
+  <div id="menu"></div>
+  <div id="toast"></div>
+</div>
+<div id="lock">
+  <form id="lockform" autocomplete="on">
+    <div class="lockicon" aria-hidden="true"></div>
+    <div class="locktitle">Brain</div>
+    <div class="locksub">Locked. Enter the passphrase to open.</div>
+    <input id="pass" name="passphrase" type="password" placeholder="Passphrase" autocomplete="current-password" aria-label="Passphrase" required>
+    <label class="rem"><input id="remember" type="checkbox" checked> Remember on this device</label>
+    <button class="btn strong" id="unlockbtn" type="submit">Unlock</button>
+    <div id="lockmsg" role="alert"></div>
+  </form>
+</div>
+<script type="module" src="./lock.js"></script>
+</body>
+</html>
